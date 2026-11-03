@@ -8,11 +8,27 @@
    ======================================== */
 
 .projects-hero {
-    padding-block-start: var(--space-20);
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 34rem;
+    padding-block: var(--space-16);
+    background-color: var(--color-background);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgb(250 250 248 / 0.98) 0%,
+            rgb(250 250 248 / 0.94) 46%,
+            rgb(250 250 248 / 0.18) 100%
+        ),
+        url("/assets/images/hero/hero-pros.webp");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
 }
 
 .projects-hero__container {
-    display: flex;
+    display: block;
 }
 
 .projects-hero__content {
@@ -124,6 +140,7 @@
 
 .projects-list__title {
     margin: 0;
+    color: var(--color-accent);
 }
 
 .projects-list__description {
@@ -268,7 +285,7 @@
 
     .projects-hero__title {
         max-width: none;
-        font-size: var(--font-size-5xl);
+        font-size: var(--font-size-4xl);
     }
 
     .projects-hero__description {
@@ -299,14 +316,35 @@
 
 
 /* ========================================
+   PROJECTS HERO — MOBILE BACKGROUND
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    .projects-hero {
+        min-height: 680px;
+        padding-block: var(--space-16);
+        background-image:
+            linear-gradient(
+                to right,
+                rgb(250 250 248 / 0.96) 0%,
+                rgb(250 250 248 / 0.90) 38%,
+                rgb(250 250 248 / 0.55) 62%,
+                rgb(250 250 248 / 0.10) 100%
+            ),
+            url("/assets/images/hero/hero-pros.webp");
+        background-size: cover;
+        background-position: center right;
+    }
+
+}
+
+
+/* ========================================
    RESPONSIVE — TABLET
    ======================================== */
 
 @media (min-width: 768px) {
-
-    .projects-hero {
-        padding-block-start: var(--space-24);
-    }
 
     .projects-filter__container {
         flex-direction: row;
@@ -331,6 +369,18 @@
    ======================================== */
 
 @media (min-width: 1024px) {
+
+    .projects-hero {
+        min-height: max(600px, 56.3vw);
+        padding-block: 0;
+        overflow: hidden;
+    }
+
+    .projects-hero__content {
+        position: relative;
+        z-index: 1;
+        max-width: 52%;
+    }
 
     .projects-hero__title {
         font-size: var(--font-size-7xl);
