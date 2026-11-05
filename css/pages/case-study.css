@@ -83,6 +83,13 @@
     background-color: var(--color-surface);
 }
 
+.case-study-meta__title {
+    margin: 0 0 var(--space-8);
+
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-heading);
+}
+
 .case-study-meta__list {
     display: grid;
 
@@ -117,6 +124,78 @@
     font-weight: var(--font-weight-medium);
 
     color: var(--color-text-primary);
+}
+
+/* Case study meta cards */
+.case-study-meta--cards .case-study-meta__list {
+    gap: var(--space-4);
+}
+
+.case-study-meta--cards .case-study-meta__item {
+    display: flex;
+    min-height: 17rem;
+    flex-direction: column;
+    padding: var(--space-6);
+    overflow: hidden;
+
+    border-radius: var(--radius-md);
+
+    color: var(--color-surface);
+    background-color: var(--color-accent);
+    --case-study-meta-card-background: var(--color-accent);
+}
+
+.case-study-meta--cards .case-study-meta__item:nth-child(even) {
+    background-color: var(--color-dark-surface);
+    --case-study-meta-card-background: var(--color-dark-surface);
+}
+
+.case-study-meta--cards .case-study-meta__item dt {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+
+    color: inherit;
+
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+.case-study-meta--cards .case-study-meta__icon {
+    display: block;
+    width: clamp(5rem, 8vw, 7rem);
+    height: auto;
+    margin: auto;
+
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+}
+
+.case-study-meta--cards .case-study-meta__icon--type {
+    stroke-width: 4;
+}
+
+.case-study-meta--cards .case-study-meta__icon--type rect {
+    fill: currentColor;
+}
+
+.case-study-meta--cards .case-study-meta__icon--type circle {
+    fill: var(--case-study-meta-card-background);
+}
+
+.case-study-meta--cards .case-study-meta__item dd {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width-sm) solid rgba(255, 255, 255, 0.35);
+
+    color: inherit;
+
+    font-size: var(--font-size-sm);
+    text-align: center;
 }
 
 
@@ -365,6 +444,15 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: var(--space-8);
+    }
+
+    .case-study-meta--cards .case-study-meta__list {
+        gap: var(--space-4);
+    }
+
+    .case-study-meta--cards .case-study-meta__item {
+        min-height: 18rem;
+        padding: var(--space-5);
     }
 
     .case-study-section__grid {
