@@ -72,6 +72,18 @@
    FORM WRAPPER
    ========================================================= */
 
+   .u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    }
+
 .contact__form-wrapper {
     padding: var(--space-12);
 
@@ -275,6 +287,51 @@
 
 
 /* =========================================================
+   VALID STATE
+   ========================================================= */
+
+.contact-form__field.is-valid
+    .contact-form__input,
+.contact-form__field.is-valid
+    .contact-form__select,
+.contact-form__field.is-valid
+    .contact-form__textarea {
+    border-color: #16803c;
+}
+
+.contact-form__field.is-valid
+    .contact-form__input:focus,
+.contact-form__field.is-valid
+    .contact-form__select:focus,
+.contact-form__field.is-valid
+    .contact-form__textarea:focus {
+    border-color: #16803c;
+
+    box-shadow:
+        0 0 0 3px rgb(22 128 60 / 15%);
+}
+
+
+/* =========================================================
+   DISABLED FIELD
+   ========================================================= */
+
+.contact-form__input:disabled,
+.contact-form__select:disabled,
+.contact-form__textarea:disabled {
+    color: var(--color-text-secondary);
+
+    background-color: var(--color-surface);
+
+    border-color: var(--border-color-subtle);
+
+    cursor: not-allowed;
+
+    opacity: 0.65;
+}
+
+
+/* =========================================================
    SUCCESS / STATUS
    ========================================================= */
 
@@ -293,7 +350,13 @@
 }
 
 .contact-form__status.is-success {
-    border-color: var(--border-color-accent);
+    border-color: #16803c;
+}
+
+.contact-form__status.is-error {
+    color: #a32121;
+
+    border-color: #a32121;
 }
 
 

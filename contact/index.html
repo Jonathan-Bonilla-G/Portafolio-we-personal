@@ -496,22 +496,34 @@
 
 <div class="contact__form-wrapper">
 
-    <h2>
+    <h2 class="contact__form-title">
         Cuéntame sobre tu proyecto
     </h2>
 
     <p class="contact__form-description">
         Comparte algunos detalles y te responderé para conocer
-        mejor lo que necesitas.
+        mejor lo que necesitas. Los campos marcados con * son obligatorios.
     </p>
 
 
     <form
         class="contact-form"
-        action="#"
+        action="https://formspree.io/f/xkjrdrqk"
         method="post"
-        novalidate
     >
+
+            <!-- PROTECCIÓN ANTISPAM HONEYPOT FORMSPREE -->
+
+            <div class="u-visually-hidden" aria-hidden="true">
+                <label for="fax-number-field">Fax</label>
+                <input
+                id="fax-number-field"
+                type="text"
+                name="_gotcha"
+                tabindex="-1"
+                autocomplete="new-password"
+                >
+            </div>
 
         <!-- ==========================
              NOMBRE
@@ -519,8 +531,9 @@
 
         <div class="contact-form__field">
 
-            <label for="contact-name">
+            <label class="contact-form__label" for="contact-name">
                 Nombre
+                <span class="contact-form__required" aria-hidden="true">*</span>
             </label>
 
             <input
@@ -536,7 +549,6 @@
             <p
                 id="contact-name-error"
                 class="contact-form__error"
-                role="alert"
                 hidden
             >
                 Introduce tu nombre.
@@ -551,8 +563,9 @@
 
         <div class="contact-form__field">
 
-            <label for="contact-email">
+            <label class="contact-form__label" for="contact-email">
                 Email
+                <span class="contact-form__required" aria-hidden="true">*</span>
             </label>
 
             <input
@@ -561,6 +574,7 @@
                 name="email"
                 type="email"
                 autocomplete="email"
+                maxlength="254"
                 required
                 aria-describedby="contact-email-error"
             >
@@ -568,7 +582,6 @@
             <p
                 id="contact-email-error"
                 class="contact-form__error"
-                role="alert"
                 hidden
             >
                 Introduce un email válido.
@@ -583,8 +596,9 @@
 
         <div class="contact-form__field">
 
-            <label for="contact-project-type">
+            <label class="contact-form__label" for="contact-project-type">
                 Tipo de proyecto
+                <span class="contact-form__required" aria-hidden="true">*</span>
             </label>
 
             <select
@@ -632,7 +646,6 @@
             <p
                 id="contact-project-type-error"
                 class="contact-form__error"
-                role="alert"
                 hidden
             >
                 Selecciona el tipo de proyecto.
@@ -647,8 +660,9 @@
 
         <div class="contact-form__field">
 
-            <label for="contact-message">
+            <label class="contact-form__label" for="contact-message">
                 Cuéntame sobre tu proyecto
+                <span class="contact-form__required" aria-hidden="true">*</span>
             </label>
 
             <textarea
@@ -656,6 +670,7 @@
                 class="contact-form__textarea"
                 name="message"
                 rows="7"
+                minlength="20"
                 aria-describedby="contact-message-help contact-message-error"
                 required
             ></textarea>
@@ -671,7 +686,6 @@
             <p
                 id="contact-message-error"
                 class="contact-form__error"
-                role="alert"
                 hidden
             >
                 Cuéntame brevemente sobre tu proyecto.

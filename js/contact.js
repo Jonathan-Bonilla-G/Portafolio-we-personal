@@ -16,10 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const nameError = document.querySelector("#contact-name-error");
     const emailError = document.querySelector("#contact-email-error");
+    const projectTypeError = document.querySelector("#contact-project-type-error");
     const messageError = document.querySelector("#contact-message-error");
 
     const statusMessage = form.querySelector(".contact-form__status");
     const submitButton = form.querySelector(".contact-form__submit");
+
+    const honeypotInput = form.querySelector('[name="_gotcha"]');
+    const endpoint = form.getAttribute("action");
+
+    const validatedInputs = [
+        nameInput,
+        emailInput,
+        projectTypeInput,
+        messageInput
+    ];
 
     /*
      * ---------------------------------------------------------
@@ -69,10 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return false;
         }
 
-        const emailPattern =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const emailTypeValidator = document.createElement("input");
+        emailTypeValidator.type = "email";
+        emailTypeValidator.value = value;
 
-        if (!emailPattern.test(value)) {
+        if (emailTypeValidator.validity.typeMismatch) {
             showError(
                 emailInput,
                 emailError,
@@ -83,6 +95,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         clearError(emailInput, emailError);
+
+        return true;
+    }
+
+
+    function validateProjectType() {
+        if (!projectTypeInput.value) {
+            showError(
+                projectTypeInput,
+                projectTypeError,
+                "Selecciona el tipo de proyecto."
+            );
+
+            return false;
+        }
+
+        clearError(projectTypeInput, projectTypeError);
 
         return true;
     }
@@ -131,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         field.classList.add("is-error");
+        field.classList.remove("is-valid");
 
         input.setAttribute("aria-invalid", "true");
 
@@ -147,11 +177,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         field.classList.remove("is-error");
+        field.classList.add("is-valid");
 
         input.setAttribute("aria-invalid", "false");
 
         errorElement.textContent = "";
         errorElement.hidden = true;
+    }
+
+
+    function resetFieldStates() {
+        form.querySelectorAll(".contact-form__field").forEach((field) => {
+            field.classList.remove("is-valid", "is-error");
+        });
+
+        validatedInputs.forEach((input) => {
+            input.setAttribute("aria-invalid", "false");
+        });
     }
 
 
@@ -168,15 +210,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
         statusMessage.textContent = message;
 
-        statusMessage.classList.remove(
-            "is-success"
-        );
+        statusMessage.classList.remove("is-success", "is-error");
 
         if (type) {
             statusMessage.classList.add(type);
         }
 
         statusMessage.hidden = false;
+
+        /*
+         * Al deshabilitar los campos durante el envío, el foco
+         * se pierde. Lo devolvemos al mensaje de estado para que
+         * quien usa teclado o lector de pantalla sepa qué ocurrió.
+         */
+        statusMessage.setAttribute("tabindex", "-1");
+        statusMessage.focus();
     }
 
 
@@ -187,11 +235,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         statusMessage.textContent = "";
 
-        statusMessage.classList.remove(
-            "is-success"
-        );
+        statusMessage.classList.remove("is-success", "is-error");
 
         statusMessage.hidden = true;
+    }
+
+
+    function clearSubmissionDiagnostics() {
+        delete form.dataset.submissionErrorType;
+        delete form.dataset.submissionErrorStatus;
+    }
+
+
+    function recordSubmissionDiagnostics(error) {
+        form.dataset.submissionErrorType = error.type || "unexpected";
+
+        if (error.status) {
+            form.dataset.submissionErrorStatus = String(error.status);
+        } else {
+            delete form.dataset.submissionErrorStatus;
+        }
     }
 
 
@@ -202,6 +265,10 @@ document.addEventListener("DOMContentLoaded", () => {
      */
 
     function setLoadingState(isLoading) {
+        form.querySelectorAll("input, select, textarea").forEach((field) => {
+            field.disabled = isLoading;
+        });
+
         if (isLoading) {
             form.classList.add("is-loading");
 
@@ -236,66 +303,135 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /*
      * ---------------------------------------------------------
+     * SUBMISSION RESULT
+     * ---------------------------------------------------------
+     */
+
+    function handleSuccess() {
+        setLoadingState(false);
+        clearSubmissionDiagnostics();
+
+        form.reset();
+        resetFieldStates();
+
+        showStatus(
+            "¡Gracias! Recibí tu solicitud y te responderé muy pronto.",
+            "is-success"
+        );
+    }
+
+
+    function showSubmissionError() {
+        setLoadingState(false);
+
+        showStatus(
+            "No pudimos enviar tu solicitud. Inténtalo de nuevo. Conservamos tus datos.",
+            "is-error"
+        );
+    }
+
+
+    /*
+     * ---------------------------------------------------------
      * FORM SUBMIT
      * ---------------------------------------------------------
      */
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        clearStatus();
-
-        const isNameValid = validateName();
-        const isEmailValid = validateEmail();
-        const isMessageValid = validateMessage();
-
-        if (
-            !isNameValid ||
-            !isEmailValid ||
-            !isMessageValid
-        ) {
+        if (form.classList.contains("is-loading")) {
             return;
         }
 
-        setLoadingState(true);
+        clearStatus();
+        clearSubmissionDiagnostics();
+
+        messageInput.value = messageInput.value.trim();
+
+        const validations = [
+            { isValid: validateName(), input: nameInput },
+            { isValid: validateEmail(), input: emailInput },
+            { isValid: validateProjectType(), input: projectTypeInput },
+            { isValid: validateMessage(), input: messageInput }
+        ];
+
+        const firstInvalid = validations.find(
+            (validation) => !validation.isValid
+        );
+
+        if (firstInvalid) {
+            firstInvalid.input.focus();
+
+            return;
+        }
+
+        nameInput.value = nameInput.value.trim();
+        emailInput.value = emailInput.value.trim();
+        messageInput.value = messageInput.value.trim();
 
         /*
-         * -----------------------------------------------------
-         * FRONTEND DEMO
-         *
-         * Actualmente no existe backend.
-         * Este timeout solamente permite visualizar
-         * correctamente el estado Loading → Success.
-         *
-         * Posteriormente será sustituido por la petición real.
-         * -----------------------------------------------------
+         * Honeypot: si un bot rellenó el campo oculto, simulamos
+         * éxito y no enviamos nada. Así el bot no sabe que fue
+         * detectado.
          */
+        if (honeypotInput && honeypotInput.value) {
+            handleSuccess();
 
-        window.setTimeout(() => {
-            setLoadingState(false);
+            return;
+        }
 
-            showStatus(
-                "Gracias. Recibí tu solicitud y me pondré en contacto contigo pronto.",
-                "is-success"
-            );
+        /*
+         * IMPORTANTE: FormData se crea ANTES de setLoadingState(true),
+         * porque los campos deshabilitados no se incluyen en el envío.
+         * FormData incluye automáticamente _gotcha y todos los campos
+         * con atributo name.
+         */
+        const formData = new FormData(form);
 
-            form.reset();
+        setLoadingState(true);
 
-            nameInput.setAttribute(
-                "aria-invalid",
-                "false"
-            );
+        try {
+            if (!endpoint) {
+                const configurationError = new Error(
+                    "El formulario no tiene atributo action."
+                );
+                configurationError.type = "configuration";
+                throw configurationError;
+            }
 
-            emailInput.setAttribute(
-                "aria-invalid",
-                "false"
-            );
+            let response;
 
-            messageInput.setAttribute(
-                "aria-invalid",
-                "false"
-            );
-        }, 1200);
+            try {
+                response = await fetch(endpoint, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+            } catch {
+                const submissionError = new Error("Falló la conexión con el servicio.");
+                submissionError.type = "network";
+                throw submissionError;
+            }
+
+            /*
+             * fetch solo lanza error en fallos de red. Si Formspree
+             * responde 4xx o 5xx hay que comprobarlo manualmente.
+             */
+            if (!response.ok) {
+                const httpError = new Error("El servicio rechazó el envío.");
+                httpError.type = "http";
+                httpError.status = response.status;
+                throw httpError;
+            }
+
+            handleSuccess();
+        } catch (error) {
+            recordSubmissionDiagnostics(error);
+            showSubmissionError();
+        }
     });
 
 
@@ -308,7 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
     nameInput.addEventListener("input", () => {
         if (
             nameInput.closest(".contact-form__field")
-                ?.classList.contains("is-error")
+                ?.matches(".is-error, .is-valid")
         ) {
             validateName();
         }
@@ -318,9 +454,19 @@ document.addEventListener("DOMContentLoaded", () => {
     emailInput.addEventListener("input", () => {
         if (
             emailInput.closest(".contact-form__field")
-                ?.classList.contains("is-error")
+                ?.matches(".is-error, .is-valid")
         ) {
             validateEmail();
+        }
+    });
+
+
+    projectTypeInput.addEventListener("change", () => {
+        if (
+            projectTypeInput.closest(".contact-form__field")
+                ?.matches(".is-error, .is-valid")
+        ) {
+            validateProjectType();
         }
     });
 
@@ -328,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
     messageInput.addEventListener("input", () => {
         if (
             messageInput.closest(".contact-form__field")
-                ?.classList.contains("is-error")
+                ?.matches(".is-error, .is-valid")
         ) {
             validateMessage();
         }
@@ -337,7 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /*
      * ---------------------------------------------------------
-     * CLEAR SUCCESS MESSAGE WHEN USER STARTS AGAIN
+     * CLEAR STATUS MESSAGE WHEN USER STARTS AGAIN
      * ---------------------------------------------------------
      */
 
@@ -357,23 +503,14 @@ document.addEventListener("DOMContentLoaded", () => {
      * ---------------------------------------------------------
      */
 
-    nameInput.setAttribute(
-        "aria-invalid",
-        "false"
-    );
-
-    emailInput.setAttribute(
-        "aria-invalid",
-        "false"
-    );
-
-    messageInput.setAttribute(
-        "aria-invalid",
-        "false"
-    );
+    validatedInputs.forEach((input) => {
+        input.setAttribute("aria-invalid", "false");
+    });
 
     submitButton.setAttribute(
         "aria-busy",
         "false"
     );
+
+    form.noValidate = true;
 });
