@@ -1,0 +1,56 @@
+/* =========================================================
+   PRIVACY NOTICE
+   ========================================================= */
+
+.privacy-page-main {
+    box-sizing: border-box;
+    width: calc(100% - 2.5rem);
+    max-width: 850px;
+    margin: 2rem auto 4rem;
+    padding: clamp(1.25rem, 5vw, 3rem);
+
+    color-scheme: light;
+    color: #202020;
+    background: #fff;
+    border-radius: 12px;
+
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.privacy-page-main h1,
+.privacy-page-main h2 {
+    line-height: 1.25;
+}
+
+.privacy-page-main h1 {
+    margin-top: 0;
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 767px) {
+    .privacy-page-main {
+        width: calc(100% - 2rem);
+        margin-block: 1.25rem 2rem;
+        padding: 1.25rem 1rem;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    .privacy-page-main h1 {
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
+    }
+
+    .privacy-page-main h2 {
+        font-size: clamp(1.15rem, 5vw, 1.4rem);
+    }
+
+    .privacy-page-main ul,
+    .privacy-page-main ol {
+        padding-left: 1.25rem;
+    }
+}
