@@ -269,7 +269,7 @@
    MOBILE
    ======================================== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
 
     .site-footer__main {
         padding-block: var(--space-12);

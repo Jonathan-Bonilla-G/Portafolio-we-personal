@@ -936,7 +936,7 @@
    23. TABLET
    ========================================================= */
 
-@media (max-width: 1024px) {
+@media (width < 1024px) {
 
     .product-hero__title {
         font-size:
@@ -972,7 +972,7 @@
    24. MOBILE / TABLET SMALL
    ========================================================= */
 
-@media (max-width: 768px) {
+@media (width < 768px) {
 
     .product-hero {
         min-height:
@@ -1079,7 +1079,7 @@
    25. MOBILE
    ========================================================= */
 
-@media (max-width: 640px) {
+@media (width < 640px) {
 
     .product-hero__meta {
         flex-direction: column;

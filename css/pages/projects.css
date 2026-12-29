@@ -277,7 +277,7 @@
    RESPONSIVE — SMALL MOBILE
    ======================================== */
 
-@media (max-width: 479px) {
+@media (width < 640px) {
 
     .projects-hero {
         padding-block-start: var(--space-16);
@@ -319,7 +319,7 @@
    PROJECTS HERO — MOBILE BACKGROUND
    ======================================== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
 
     .projects-hero {
         min-height: 680px;

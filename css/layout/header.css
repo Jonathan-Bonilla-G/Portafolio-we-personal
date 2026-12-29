@@ -152,7 +152,7 @@
    MOBILE
    ======================================== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
 
     .site-header__inner {
         min-height: 64px;

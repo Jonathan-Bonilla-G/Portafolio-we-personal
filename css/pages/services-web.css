@@ -934,7 +934,7 @@
    Breakpoints de mayor a menor, seguidos por preferencias de interacción.
    ========================================================= */
 
-@media (max-width: 1024px) {
+@media (width < 1024px) {
 
     .product-hero {
         min-height: auto;
@@ -957,7 +957,7 @@
 
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
 
     .product-feature-grid,
     .product-scope-grid,
@@ -978,7 +978,7 @@
 
 }
 
-@media (max-width: 640px) {
+@media (width < 640px) {
 
     .product-hero__container {
         padding-block: var(--space-12);

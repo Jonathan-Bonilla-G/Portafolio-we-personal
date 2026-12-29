@@ -31,7 +31,7 @@
    MOBILE
    ======================================== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
     .privacy-page-main {
         width: calc(100% - 2rem);
         margin-block: 1.25rem 2rem;

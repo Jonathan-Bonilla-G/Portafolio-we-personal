@@ -1044,7 +1044,7 @@ Arreglar
    25. TABLET — 1024px
    ========================================================= */
 
-@media (max-width: 1024px) {
+@media (width < 1024px) {
 
     .product-hero {
 
@@ -1092,7 +1092,7 @@ Arreglar
    26. TABLET — 768px
    ========================================================= */
 
-@media (max-width: 768px) {
+@media (width < 768px) {
 
     .product-hero__content {
 
@@ -1135,7 +1135,7 @@ Arreglar
    27. MOBILE — 640px
    ========================================================= */
 
-@media (max-width: 640px) {
+@media (width < 640px) {
 
     .product-hero__container {
 
