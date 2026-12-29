@@ -33,9 +33,6 @@
 
 
 .product-hero__container {
-
-    width: 100%;
-
     padding-block: clamp(
         var(--space-12),
         6vw,
